@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Support Role — Candidate Briefing</title>
+<style>
+  :root {
+    --navy: #0F1B2D;
+    --navy-mid: #162338;
+    --navy-light: #1E2D45;
+    --teal: #00B4D8;
+    --teal-dark: #0096B7;
+    --teal-light: #48CAE4;
+    --gold: #F4A261;
+    --white: #FFFFFF;
+    --off-white: #E8EDF2;
+    --gray: #8899AA;
+    --gray-light: #A8B8C8;
+    --success: #2DD4A8;
+    --accent: #7B68EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--navy);
+    color: var(--off-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 60%, rgba(0,180,216,0.15) 100%);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(0,180,216,0.15);
+    position: relative;
+  }
+  .header-logo { position: absolute; top: 28px; right: 32px; height: 32px; }
+  .header-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 8px; }
+  .header h1 { font-size: 30px; font-weight: 800; color: var(--white); margin-bottom: 6px; padding-right: 120px; line-height: 1.2; }
+  .header-sub { font-size: 16px; color: var(--gray-light); margin-bottom: 20px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: rgba(0,180,216,0.12); color: var(--teal-light); border: 1px solid rgba(0,180,216,0.2);
+  }
+
+  /* Tabs */
+  .tab-nav {
+    display: flex; gap: 4px; margin-bottom: 28px; background: var(--navy-mid);
+    border-radius: 14px; padding: 4px; overflow-x: auto; border: 1px solid rgba(255,255,255,0.04);
+  }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    border: none; cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    background: transparent; color: var(--gray);
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: var(--white);
+  }
+  .tab-btn:hover:not(.active) { color: var(--teal-light); }
+
+  /* Cards */
+  .card {
+    background: var(--navy-mid); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 16px; overflow: hidden;
+  }
+  .card-padded { padding: 28px; }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Section: Role */
+  .role-text { color: var(--gray-light); font-size: 14px; line-height: 1.7; margin-bottom: 12px; }
+  .role-text .hl { color: var(--teal-light); font-weight: 600; }
+  .site-link { color: var(--teal); font-weight: 600; font-size: 13px; text-decoration: none; }
+  .site-link:hover { text-decoration: underline; }
+
+  /* Business Cards */
+  .biz-card {
+    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+    cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent;
+  }
+  .biz-card:hover { background: rgba(255,255,255,0.02); }
+  .biz-icon { font-size: 28px; flex-shrink: 0; }
+  .biz-info { flex: 1; min-width: 0; }
+  .biz-name { font-size: 17px; font-weight: 700; color: var(--white); display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .biz-tag { font-size: 14px; color: var(--gray); }
+  .new-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 12px;
+    background: rgba(244,162,97,0.15); color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .biz-link { font-size: 12px; text-decoration: none; margin-top: 4px; display: inline-block; }
+  .biz-link:hover { text-decoration: underline; }
+  .biz-arrow { color: var(--gray); font-size: 20px; flex-shrink: 0; }
+
+  /* Expandable Business Detail */
+  .biz-expand {
+    background: var(--navy-mid); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .biz-expand-header {
+    width: 100%; padding: 20px 24px; display: flex; align-items: center; gap: 16px;
+    background: none; border: none; cursor: pointer; text-align: left; color: var(--off-white);
+  }
+  .biz-expand-header:hover { background: rgba(255,255,255,0.02); }
+  .biz-expand-toggle {
+    font-size: 22px; color: var(--gray); transition: transform 0.2s; flex-shrink: 0;
+  }
+  .biz-expand-toggle.open { transform: rotate(45deg); }
+  .biz-expand-body { padding: 0 24px 24px; border-top: 1px solid rgba(255,255,255,0.04); display: none; }
+  .biz-expand-body.open { display: block; }
+  .biz-expand-body-inner { padding-top: 20px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .goal-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--gray-light); margin-bottom: 8px; }
+  .goal-num {
+    width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--white); flex-shrink: 0; margin-top: 1px;
+  }
+  .role-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--gray-light); margin-bottom: 8px; }
+  .role-bullet { flex-shrink: 0; margin-top: 2px; }
+  .tool-badge {
+    display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    background: rgba(0,180,216,0.12); color: var(--teal-light); border: 1px solid rgba(0,180,216,0.25);
+    margin: 0 6px 6px 0;
+  }
+  .callout { margin-top: 20px; padding: 16px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
+  .callout-wpm { background: rgba(45,212,168,0.08); border: 1px solid rgba(45,212,168,0.2); color: var(--success); }
+  .callout-construction { background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.2); color: var(--gold); }
+
+  /* AI Section */
+  .ai-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .ai-icon {
+    width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+  }
+  .ai-title { font-size: 20px; font-weight: 700; color: var(--white); }
+  .ai-subtitle { font-size: 13px; color: var(--teal); font-weight: 500; margin-top: 2px; }
+  .ai-point {
+    display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 12px;
+    background: rgba(123,104,238,0.06); border: 1px solid rgba(123,104,238,0.15); margin-bottom: 10px;
+  }
+  .ai-num {
+    width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--white); flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+  }
+  .ai-point-label { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+  .ai-point-desc { font-size: 13px; color: var(--gray-light); line-height: 1.5; }
+  .ai-note {
+    padding: 16px; border-radius: 12px; font-size: 13px; line-height: 1.6;
+    background: rgba(0,180,216,0.06); border: 1px solid rgba(0,180,216,0.15); color: var(--teal-light);
+    margin-top: 14px;
+  }
+
+  /* Values */
+  .value-card {
+    padding: 20px 24px; display: flex; align-items: flex-start; gap: 16px;
+    border-left: 3px solid var(--teal);
+  }
+  .value-icon { font-size: 28px; }
+  .value-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .value-desc { font-size: 13px; color: var(--gray-light); line-height: 1.5; }
+
+  /* Logistics */
+  .detail-row {
+    display: flex; align-items: flex-start; gap: 16px; padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { font-size: 13px; font-weight: 700; color: var(--teal); width: 150px; flex-shrink: 0; }
+  .detail-value { font-size: 13px; color: var(--gray-light); line-height: 1.5; }
+
+  .topic-item {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 12px;
+    background: rgba(0,180,216,0.04); border: 1px solid rgba(0,180,216,0.08); font-size: 13px;
+    color: var(--gray-light); margin-bottom: 10px;
+  }
+  .topic-num {
+    width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--white); flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  }
+
+  .closing {
+    border-radius: 16px; padding: 32px; text-align: center; margin-top: 16px;
+    background: linear-gradient(135deg, var(--navy-mid) 0%, rgba(0,180,216,0.12) 100%);
+    border: 1px solid rgba(0,180,216,0.15);
+  }
+  .closing-title { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .closing-sub { font-size: 14px; color: var(--gray); }
+
+  /* Footer */
+  .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.04); text-align: center; }
+  .footer img { height: 28px; }
+  .footer p { font-size: 11px; color: var(--gray); margin-top: 12px; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; padding-right: 80px; }
+    .header-logo { height: 24px; top: 20px; right: 20px; }
+    .header { padding: 24px 20px; }
+    .tab-nav { gap: 2px; }
+    .tab-btn { padding: 8px 12px; font-size: 11px; }
+    .detail-row { flex-direction: column; gap: 4px; }
+    .detail-label { width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <img class="header-logo" src="https://www.theodigogroup.com/hubfs/odigo_logo_neg.svg" alt="The Odigo Group" onerror="this.style.display='none'">
+    <div class="header-label">Candidate Briefing</div>
+    <h1>Operations Support Role</h1>
+    <div class="header-sub">Multi-Workstream Position</div>
+    <div class="tags">
+      <span class="tag">1099 Independent</span>
+      <span class="tag">via Whidbey Property Management</span>
+      <span class="tag">Pacific Time Zone</span>
+    </div>
+  </div>
+
+  <!-- Tab Nav -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+    <button class="tab-btn" onclick="showTab('businesses')">Lines of Business</button>
+    <button class="tab-btn" onclick="showTab('ai')">AI Integration</button>
+    <button class="tab-btn" onclick="showTab('values')">What We Value</button>
+    <button class="tab-btn" onclick="showTab('logistics')">Logistics</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="sec-overview">
+    <div class="card card-padded">
+      <h2 style="font-size:22px;font-weight:700;color:var(--white);margin-bottom:16px">The Role</h2>
+      <p class="role-text">We're looking for a versatile operations support professional to work across <span class="hl">three separate lines of business</span> managed by Eddie Mulcahy. This is a hands-on role that blends administrative coordination, client and tenant communications, CRM management, content execution, and vendor follow-through — with a heavy emphasis on organization, responsiveness, and the ability to context-switch across different business rhythms.</p>
+      <p class="role-text">You'll work alongside AI-integrated workflows where Claude handles research, drafting, and analysis — and you serve as the human in the loop, reviewing output, executing actions, and ensuring nothing falls through the cracks. Your immediate team includes Breanne (Writer / Digital Marketer / Project Manager), Payton (Designer / Project Manager), and AI agents — with you and Eddie driving execution across all three businesses.</p>
+      <p class="role-text">These three businesses are separate entities, each with their own operations, clients, and goals. While Odigo SMB operates under the Odigo brand as a standalone service offering, all three report directly to Eddie and you'll support them as a unified workload. You'll be based through Whidbey Property Management.</p>
+      <a href="https://www.theodigogroup.com" target="_blank" class="site-link">Visit theodigogroup.com →</a>
+    </div>
+
+    <!-- Biz preview cards -->
+    <div class="card biz-card" style="border-left-color:var(--teal)" onclick="showTab('businesses');toggleBiz('smb')">
+      <span class="biz-icon">📊</span>
+      <div class="biz-info">
+        <div class="biz-name">Odigo SMB</div>
+        <div class="biz-tag">Small Business Consulting & Marketing Services</div>
+        <a href="https://www.theodigogroup.com" target="_blank" class="biz-link" style="color:var(--teal)" onclick="event.stopPropagation()">theodigogroup.com →</a>
+      </div>
+      <span class="biz-arrow">→</span>
+    </div>
+    <div class="card biz-card" style="border-left-color:var(--success)" onclick="showTab('businesses');toggleBiz('wpm')">
+      <span class="biz-icon">🏠</span>
+      <div class="biz-info">
+        <div class="biz-name">Whidbey Property Management</div>
+        <div class="biz-tag">Full-Service Property Management on Whidbey Island</div>
+        <a href="https://www.whidbeypropertymanagement.com" target="_blank" class="biz-link" style="color:var(--success)" onclick="event.stopPropagation()">whidbeypropertymanagement.com →</a>
+      </div>
+      <span class="biz-arrow">→</span>
+    </div>
+    <div class="card biz-card" style="border-left-color:var(--gold)" onclick="showTab('businesses');toggleBiz('construction')">
+      <span class="biz-icon">🔨</span>
+      <div class="biz-info">
+        <div class="biz-name">Construction Company <span class="new-badge">New Venture</span></div>
+        <div class="biz-tag">Residential Remodeling — Early Stage</div>
+      </div>
+      <span class="biz-arrow">→</span>
+    </div>
+  </div>
+
+  <!-- BUSINESSES -->
+  <div class="section" id="sec-businesses">
+
+    <!-- Odigo SMB -->
+    <div class="biz-expand" style="border-left:3px solid var(--teal)">
+      <button class="biz-expand-header" onclick="toggleBiz('smb')">
+        <span class="biz-icon">📊</span>
+        <div style="flex:1">
+          <div class="biz-name">Odigo SMB</div>
+          <div class="biz-tag">Small Business Consulting & Marketing Services</div>
+        </div>
+        <span class="biz-expand-toggle" id="toggle-smb">+</span>
+      </button>
+      <div class="biz-expand-body" id="body-smb">
+        <div class="biz-expand-body-inner">
+          <a href="https://www.theodigogroup.com" target="_blank" class="biz-link" style="color:var(--teal);font-weight:600;font-size:13px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px">🌐 theodigogroup.com →</a>
+          <p style="color:var(--gray-light);line-height:1.7;font-size:14px;margin-bottom:24px">Odigo SMB is our small-to-medium business consulting and marketing services arm. We work with local businesses across the Pacific Northwest on strategy, operations, marketing, and digital presence — from restaurants and hospitality to professional services firms.</p>
+          <div class="section-label" style="color:var(--teal)">Our Goals</div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--teal),var(--teal-dark))">1</span><span style="line-height:1.5">Deliver high-quality, responsive service to a growing client roster</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--teal),var(--teal-dark))">2</span><span style="line-height:1.5">Build repeatable service delivery systems to scale without adding overhead</span></div>
+          <div class="goal-item" style="margin-bottom:24px"><span class="goal-num" style="background:linear-gradient(135deg,var(--teal),var(--teal-dark))">3</span><span style="line-height:1.5">Maintain strong client relationships through proactive communication</span></div>
+          <div class="section-label" style="color:var(--teal)">Tools</div>
+          <div><span class="tool-badge">Monday.com</span><span class="tool-badge">Microsoft Outlook/Teams</span><span class="tool-badge">Google Suite</span><span class="tool-badge">Claude AI</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WPM -->
+    <div class="biz-expand" style="border-left:3px solid var(--success)">
+      <button class="biz-expand-header" onclick="toggleBiz('wpm')">
+        <span class="biz-icon">🏠</span>
+        <div style="flex:1">
+          <div class="biz-name">Whidbey Property Management</div>
+          <div class="biz-tag">Full-Service Property Management on Whidbey Island</div>
+        </div>
+        <span class="biz-expand-toggle" id="toggle-wpm">+</span>
+      </button>
+      <div class="biz-expand-body" id="body-wpm">
+        <div class="biz-expand-body-inner">
+          <a href="https://www.whidbeypropertymanagement.com" target="_blank" class="biz-link" style="color:var(--success);font-weight:600;font-size:13px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px">🌐 whidbeypropertymanagement.com →</a>
+          <p style="color:var(--gray-light);line-height:1.7;font-size:14px;margin-bottom:24px">WPM manages vacation rental and residential properties on Whidbey Island, Washington. This is a hands-on, operationally intensive business requiring strong organizational skills and responsive communication with tenants, vendors, and property owners.</p>
+          <div class="section-label" style="color:var(--success)">Our Goals</div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--success),#1FB28A)">1</span><span style="line-height:1.5">Maintain high occupancy and tenant/guest satisfaction</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--success),#1FB28A)">2</span><span style="line-height:1.5">Build reliable vendor relationships for maintenance and improvements</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--success),#1FB28A)">3</span><span style="line-height:1.5">Systematize operations to run with minimal daily oversight from leadership</span></div>
+          <div class="goal-item" style="margin-bottom:24px"><span class="goal-num" style="background:linear-gradient(135deg,var(--success),#1FB28A)">4</span><span style="line-height:1.5">Scale the portfolio as the business grows</span></div>
+          <div class="section-label" style="color:var(--success)">Tools</div>
+          <div><span class="tool-badge">Monday.com</span><span class="tool-badge">Microsoft Outlook/Teams</span><span class="tool-badge">Property listing platforms</span></div>
+          <div class="callout callout-wpm"><strong>Important:</strong> WPM operates in Washington State serving the Whidbey Island community (Clinton, Langley, Freeland). Familiarity with U.S. property management terminology and tenant communication norms will be important. Willingness to learn quickly is essential.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Construction -->
+    <div class="biz-expand" style="border-left:3px solid var(--gold)">
+      <button class="biz-expand-header" onclick="toggleBiz('construction')">
+        <span class="biz-icon">🔨</span>
+        <div style="flex:1">
+          <div class="biz-name">Construction Company <span class="new-badge">New Venture</span></div>
+          <div class="biz-tag">Residential Remodeling — Early Stage</div>
+        </div>
+        <span class="biz-expand-toggle" id="toggle-construction">+</span>
+      </button>
+      <div class="biz-expand-body" id="body-construction">
+        <div class="biz-expand-body-inner">
+          <p style="color:var(--gray-light);line-height:1.7;font-size:14px;margin-bottom:24px">A new residential remodeling and construction company launching in partnership with a licensed General Contractor. Eddie handles business operations — finance, marketing, contracts, and back-office. The GC handles field operations and trade coordination. This is being built from the ground up.</p>
+          <div class="section-label" style="color:var(--gold)">Our Goals</div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--gold),#E08C3A)">1</span><span style="line-height:1.5">Stand up business infrastructure: entity, CRM, website, contracts, systems</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--gold),#E08C3A)">2</span><span style="line-height:1.5">Build a strong local reputation through quality remodel work</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--gold),#E08C3A)">3</span><span style="line-height:1.5">Transition to HubSpot CRM as the primary pipeline management tool</span></div>
+          <div class="goal-item"><span class="goal-num" style="background:linear-gradient(135deg,var(--gold),#E08C3A)">4</span><span style="line-height:1.5">Build a professional web presence and marketing engine for inbound leads</span></div>
+          <div class="goal-item" style="margin-bottom:24px"><span class="goal-num" style="background:linear-gradient(135deg,var(--gold),#E08C3A)">5</span><span style="line-height:1.5">Create scalable back-office systems from day one</span></div>
+          <div class="section-label" style="color:var(--gold)">Tools</div>
+          <div><span class="tool-badge">HubSpot CRM</span><span class="tool-badge">HubSpot CMS</span><span class="tool-badge">Monday.com</span><span class="tool-badge">Microsoft Outlook/Teams</span></div>
+          <div class="callout callout-construction"><strong>Important:</strong> This is a ground-floor opportunity. Your HubSpot CRM and website management experience maps directly here. Construction industry experience isn't required, but you'll need to learn the vocabulary quickly — permits, inspections, subcontractor relationships, change orders, lien waivers, etc.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI INTEGRATION -->
+  <div class="section" id="sec-ai">
+    <div class="card card-padded">
+      <div class="ai-header">
+        <div class="ai-icon">🤖</div>
+        <div>
+          <div class="ai-title">Working With AI Agents</div>
+          <div class="ai-subtitle">You are the human in the loop</div>
+        </div>
+      </div>
+      <p style="color:var(--gray-light);line-height:1.7;font-size:14px;margin-bottom:24px">AI is deeply integrated into daily operations. We use Claude as an operational partner across all workstreams — handling research, drafting, analysis, data synthesis, and strategic recommendations.</p>
+      <div class="ai-point"><span class="ai-num">1</span><div><div class="ai-point-label">Review & Execute</div><div class="ai-point-desc">AI agents prepare drafts, research, and recommendations — you review, refine, and execute</div></div></div>
+      <div class="ai-point"><span class="ai-num">2</span><div><div class="ai-point-label">Human Touch</div><div class="ai-point-desc">You handle actions requiring human judgment: sending emails, making calls, confirming approvals, following up with real people</div></div></div>
+      <div class="ai-point"><span class="ai-num">3</span><div><div class="ai-point-label">Escalate</div><div class="ai-point-desc">You flag anything that needs a judgment call or leadership input</div></div></div>
+      <div class="ai-point"><span class="ai-num">4</span><div><div class="ai-point-label">Optimize</div><div class="ai-point-desc">Over time, you help identify where AI can do more and where human touch is irreplaceable</div></div></div>
+      <div class="ai-note"><strong>You don't need to be an AI expert.</strong> You need to be organized, responsive, and comfortable working in a system where AI handles a lot of the heavy lifting behind the scenes.</div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="section" id="sec-values">
+    <div class="card value-card" style="margin-bottom:12px"><span class="value-icon">🎯</span><div><div class="value-title">Reliability</div><div class="value-desc">Follow through, hit deadlines, don't drop balls</div></div></div>
+    <div class="card value-card" style="margin-bottom:12px"><span class="value-icon">💬</span><div><div class="value-title">Communication</div><div class="value-desc">Flag problems early. Over-communicate rather than under-communicate</div></div></div>
+    <div class="card value-card" style="margin-bottom:12px"><span class="value-icon">🔄</span><div><div class="value-title">Adaptability</div><div class="value-desc">Three businesses, different rhythms. Context-switching is essential</div></div></div>
+    <div class="card value-card" style="margin-bottom:12px"><span class="value-icon">⚡</span><div><div class="value-title">Initiative</div><div class="value-desc">See something that needs doing? Do it. See a better way? Suggest it</div></div></div>
+    <div class="card value-card"><span class="value-icon">🔒</span><div><div class="value-title">Confidentiality</div><div class="value-desc">Financial data, client info, tenant records — discretion is non-negotiable</div></div></div>
+  </div>
+
+  <!-- LOGISTICS -->
+  <div class="section" id="sec-logistics">
+    <div class="card card-padded">
+      <h2 style="font-size:20px;font-weight:700;color:var(--white);margin-bottom:20px">Engagement Details</h2>
+      <div class="detail-row"><span class="detail-label">Engagement Type</span><span class="detail-value">1099 Independent</span></div>
+      <div class="detail-row"><span class="detail-label">Contracting Entity</span><span class="detail-value">Whidbey Property Management</span></div>
+      <div class="detail-row"><span class="detail-label">Structure</span><span class="detail-value">Three separate business entities, unified workload</span></div>
+      <div class="detail-row"><span class="detail-label">Time Zone</span><span class="detail-value">Pacific Time (Seattle / Whidbey Island, WA)</span></div>
+      <div class="detail-row"><span class="detail-label">Primary Tools</span><span class="detail-value">Monday.com, HubSpot, Outlook/Teams, Google Suite</span></div>
+      <div class="detail-row"><span class="detail-label">Reports To</span><span class="detail-value">Eddie Mulcahy (Line of Business Lead, Consultant, Execution)</span></div>
+      <div class="detail-row"><span class="detail-label">Team</span><span class="detail-value">Breanne (Writer / Digital Marketer / PM), Payton (Designer / PM), AI Agents, Eddie (Execution)</span></div>
+    </div>
+
+    <div class="card card-padded">
+      <h2 style="font-size:20px;font-weight:700;color:var(--white);margin-bottom:20px">Interview Discussion Topics</h2>
+      <div class="topic-item"><span class="topic-num">1</span><span style="line-height:1.5">Your experience working with U.S.-based businesses in a contractor capacity</span></div>
+      <div class="topic-item"><span class="topic-num">2</span><span style="line-height:1.5">Your comfort level with Monday.com (our central operating system across all workstreams)</span></div>
+      <div class="topic-item"><span class="topic-num">3</span><span style="line-height:1.5">Your HubSpot experience — specifically CRM setup and website management</span></div>
+      <div class="topic-item"><span class="topic-num">4</span><span style="line-height:1.5">How you've handled working across multiple clients or business lines simultaneously</span></div>
+      <div class="topic-item"><span class="topic-num">5</span><span style="line-height:1.5">Your availability and time zone alignment with Pacific Time business hours</span></div>
+    </div>
+
+    <div class="closing">
+      <div class="closing-title">We're building something meaningful across these three businesses.</div>
+      <div class="closing-sub">We're looking for someone who wants to grow with us.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <img src="https://www.theodigogroup.com/hubfs/odigo_logo_neg.svg" alt="The Odigo Group" onerror="this.style.display='none'">
+    <p>207 Anthes Avenue, Suite 101 · Langley, WA 98260 · theodigogroup.com</p>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+  // Fix: if called from biz card click, activate the right tab button
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.textContent.trim() === {overview:'Overview',businesses:'Lines of Business',ai:'AI Integration',values:'What We Value',logistics:'Logistics'}[id]) {
+      b.classList.add('active');
+    }
+  });
+}
+
+function toggleBiz(id) {
+  const body = document.getElementById('body-' + id);
+  const toggle = document.getElementById('toggle-' + id);
+  const isOpen = body.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.biz-expand-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.biz-expand-toggle').forEach(t => t.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    toggle.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
